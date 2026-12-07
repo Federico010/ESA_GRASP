@@ -1,0 +1,9 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.vscode/
+*.bag
+*.db3
+images/

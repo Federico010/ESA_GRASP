@@ -1,0 +1,322 @@
+<sdf version='1.7'>
+  <model name='GRASP-Manipulator'>
+    <joint name='base_joint' type='fixed'>
+      <pose relative_to='__model__'>1.5 1.5 0.5 0 -0 0</pose>
+      <parent>world</parent>
+      <child>reacsa_link</child>
+    </joint>
+    <link name='reacsa_link'>
+      <pose relative_to='base_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0.5 0 -0 0</pose>
+        <mass>202.921</mass>
+        <inertia>
+          <ixx>27.2752</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>27.2752</iyy>
+          <iyz>0</iyz>
+          <izz>12.4289</izz>
+        </inertia>
+      </inertial>
+      <collision name='reacsa_link_collision'>
+        <pose>0 0 0.5 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>1.116</length>
+            <radius>0.35</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='reacsa_link_visual'>
+        <pose>0 0 0.5 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>1.116</length>
+            <radius>0.35</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0 0 1 1</ambient>
+          <diffuse>0 0 1 1</diffuse>
+          <specular>0 0 1 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name='joint1' type='revolute'>
+      <pose relative_to='reacsa_link'>0.25 0 1.106 0 1.5708 0</pose>
+      <parent>reacsa_link</parent>
+      <child>link1</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+          <effort>100</effort>
+          <velocity>100</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='link1'>
+      <pose relative_to='joint1'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>1</mass>
+        <inertia>
+          <ixx>1</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1</iyy>
+          <iyz>0</iyz>
+          <izz>1</izz>
+        </inertia>
+      </inertial>
+      <collision name='link1_collision'>
+        <pose>-0.1 0 0 -1.5708 -1.5708 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://3R_description/meshes/collision/Giunto_1-2.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='link1_visual'>
+        <pose>-0.1 0 0 -1.5708 -1.5708 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://3R_description/meshes/visual/Giunto_1-2.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.8 0.8 0.8 1</ambient>
+          <diffuse>0.8 0.8 0.8 1</diffuse>
+          <specular>0.8 0.8 0.8 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name='joint2' type='revolute'>
+      <pose relative_to='link1'>0 0 0.35 0 -0 0</pose>
+      <parent>link1</parent>
+      <child>link2</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+          <effort>100</effort>
+          <velocity>100</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='link2'>
+      <pose relative_to='joint2'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <mass>1</mass>
+        <inertia>
+          <ixx>1</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1</iyy>
+          <iyz>0</iyz>
+          <izz>1</izz>
+        </inertia>
+      </inertial>
+      <collision name='link2_collision'>
+        <pose>-0.05 0.035 0 -1.5708 -1.5708 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://3R_description/meshes/collision/Giunto_2-3.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='link2_visual'>
+        <pose>-0.05 0.035 0 -1.5708 -1.5708 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://3R_description/meshes/visual/Giunto_2-3.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.8 0.8 0.8 1</ambient>
+          <diffuse>0.8 0.8 0.8 1</diffuse>
+          <specular>0.8 0.8 0.8 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name='joint3' type='revolute'>
+      <pose relative_to='link2'>0 0 0.35 0 -0 0</pose>
+      <parent>link2</parent>
+      <child>link3</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+          <effort>100</effort>
+          <velocity>100</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='link3'>
+      <pose relative_to='joint3'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0.025 0 -0 0</pose>
+        <mass>1.2</mass>
+        <inertia>
+          <ixx>1.00908</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1.00908</iyy>
+          <iyz>0</iyz>
+          <izz>1.00533</izz>
+        </inertia>
+      </inertial>
+      <collision name='link3_collision'>
+        <pose>-0.05 0.015 0 -1.5708 -1.5708 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://3R_description/meshes/collision/Giunto_3-4.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='link3_fixed_joint_lump__camera_link_collision_1'>
+        <pose>-0.06 0 0.08 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.1 0.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='link3_visual'>
+        <pose>-0.05 0.015 0 -1.5708 -1.5708 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://3R_description/meshes/visual/Giunto_3-4.dae</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.8 0.8 0.8 1</ambient>
+          <diffuse>0.8 0.8 0.8 1</diffuse>
+          <specular>0.8 0.8 0.8 1</specular>
+        </material>
+      </visual>
+      <visual name='link3_fixed_joint_lump__camera_link_visual_1'>
+        <pose>-0.06 0 0.08 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 0.04 0.04</size>
+          </box>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='mantis_joint' type='fixed'>
+      <pose relative_to='__model__'>3.5 1.5 0.5 0 -0 0</pose>
+      <parent>world</parent>
+      <child>mantis_link</child>
+    </joint>
+    <link name='mantis_link'>
+      <pose relative_to='mantis_joint'>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0 0 0.5 0 -0 0</pose>
+        <mass>23.586</mass>
+        <inertia>
+          <ixx>3.17027</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>3.17027</iyy>
+          <iyz>0</iyz>
+          <izz>1.44464</izz>
+        </inertia>
+      </inertial>
+      <collision name='mantis_link_collision'>
+        <pose>0 0 0.5 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>1.116</length>
+            <radius>0.35</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='mantis_link_visual'>
+        <pose>0 0 0.5 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>1.116</length>
+            <radius>0.35</radius>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1 0 0 1</ambient>
+          <diffuse>1 0 0 1</diffuse>
+          <specular>1 0 0 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Joint Controllers -->
+    <!-- Force mode -->
+    <plugin
+      filename="gz-sim-joint-controller-system"
+      name="gz::sim::systems::JointController">
+      <joint_name>joint1</joint_name>
+      <use_force_commands>true</use_force_commands>
+      <p_gain>0.2</p_gain>
+      <i_gain>0.01</i_gain>
+    </plugin>
+    <plugin
+      filename="gz-sim-joint-controller-system"
+      name="gz::sim::systems::JointController">
+      <joint_name>joint2</joint_name>
+      <use_force_commands>true</use_force_commands>
+      <p_gain>0.2</p_gain>
+      <i_gain>0.01</i_gain>
+    </plugin>
+    <plugin
+      filename="gz-sim-joint-controller-system"
+      name="gz::sim::systems::JointController">
+      <joint_name>joint3</joint_name>
+      <use_force_commands>true</use_force_commands>
+      <p_gain>0.2</p_gain>
+      <i_gain>0.01</i_gain>
+    </plugin>
+
+    <!--<!-- Encoders -->
+    <!-- Adding Encoder Plugin to Joint 1 -->
+    <plugin name="encoder_plugin_joint1" filename="package://lib/grasp_sim/libencoder_sensor_plugin.so">
+      <joint_name>joint1</joint_name>
+      <noise_mean>0.0</noise_mean>     <!-- Optional: mean noise -->
+      <noise_stddev>0.01</noise_stddev> <!-- Optional: standard deviation of noise -->
+    </plugin>
+    <!-- Adding Encoder Plugin to Joint 2 -->
+    <plugin name="encoder_plugin_joint2" filename="package://lib/grasp_sim/libencoder_sensor_plugin.so">
+      <joint_name>joint2</joint_name>
+      <noise_mean>0.0</noise_mean>     <!-- Optional: mean noise -->
+      <noise_stddev>0.01</noise_stddev> <!-- Optional: standard deviation of noise -->
+    </plugin>
+    <!-- Adding Encoder Plugin to Joint 3 -->
+    <plugin name="encoder_plugin_joint3" filename="package://lib/grasp_sim/libencoder_sensor_plugin.so">
+      <joint_name>joint3</joint_name>
+      <noise_mean>0.0</noise_mean>     <!-- Optional: mean noise -->
+      <noise_stddev>0.01</noise_stddev> <!-- Optional: standard deviation of noise -->
+    </plugin>-->
+
+  </model>
+</sdf>

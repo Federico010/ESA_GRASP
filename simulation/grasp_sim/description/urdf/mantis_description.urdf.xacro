@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<robot name="mantis_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Macros -->
+  <xacro:macro name="inertial_cylinder" params="mass length radius *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${mass}" />
+      <inertia ixx="${(1/12) * mass * (3*radius*radius + length*length)}" ixy="0.0" ixz="0.0"
+              iyy="${(1/12) * mass * (3*radius*radius + length*length)}" iyz="0.0"
+              izz="${(1/2) * mass * (radius*radius)}" />
+    </inertial>
+  </xacro:macro>
+
+  <!-- Link fittizio per rendere mantis indipendente -->
+  <link name="world"/>
+
+  <!-- Joint root -->
+  <joint name="world_to_mantis" type="fixed">
+    <origin xyz="3.5 1.5 1.128" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="mantis_support_link"/>
+  </joint>
+
+  <!-- Supporto -->
+  <link name="mantis_support_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry><cylinder radius="0.35" length="0.975"/></geometry>
+      <material name="brown"><color rgba="0.5 0.3 0.1 1"/></material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry><cylinder radius="0.35" length="0.975"/></geometry>
+    </collision>
+    <xacro:inertial_cylinder mass="23.586" length="0.975" radius="0.35">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+    </xacro:inertial_cylinder>
+  </link>
+
+  <!-- Mesh -->
+  <joint name="mantis_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.4875"/>
+    <parent link="mantis_support_link"/>
+    <child link="mantis_link"/>
+  </joint>
+
+  <link name="mantis_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry><mesh filename="model://3R_description/meshes/visual/mantis.dae"/></geometry>
+      <material name="red"><color rgba="1 0 0 1"/></material>
+    </visual>
+    <collision>
+        <origin rpy="0 0 0" xyz="0 0 0.15"/>
+        <geometry>
+            <cylinder radius="0.2" length="0.3"/>  
+        </geometry>
+    </collision>
+    <xacro:inertial_cylinder mass="1.0" length="0.975" radius="0.35">
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+    </xacro:inertial_cylinder>
+  </link>
+</robot>
