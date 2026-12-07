@@ -26,7 +26,22 @@ class PDController(Node):
 
         # Define the number of joints and desired positions/velocities
         self.num_joints = 3
-        self.pos_des = np.array([np.pi/30, 0, 0])  # Desired final joint positions (rad)
+        self.pos_des = np.array([np.pi/30, 0, 0])  # Final (grasp) joint positions (rad)
+
+        # The arm does not go straight to the grasp pose: unfolding in one joint-space
+        # move sweeps the tentacles over the target. Like the real test cases, it goes
+        # through keypoints instead (joint angles in the encoder frame):
+        #   1. via point:  arm unfolded beside the target, >= 10 cm from it
+        #   2. pre-grasp:  gripper 25 cm in front of the target, already aligned with it
+        #   3. grasp:      straight approach so the target ends up between the tentacles
+        # Keypoints were computed with the arm's forward/inverse kinematics; the whole
+        # path keeps the gripper and last link at least 10 cm from the target until the
+        # final approach. Each entry: (joint target, duration [s], pause after it [s]).
+        self.waypoints = [
+            (np.array([0.522, -1.713, 1.026]), 22.0, 0.0),  # via point
+            (np.array([0.918, -1.626, 0.811]), 6.0, 2.0),   # pre-grasp keypoint
+            (self.pos_des, 12.0, 0.0),                       # straight approach and grasp
+        ]
         self.vel_des = np.zeros(self.num_joints)  # Desired joint velocities
 
         # Initialize variables for position and velocity tracking
@@ -61,14 +76,16 @@ class PDController(Node):
             self.init_pos = np.array(msg.position[:self.num_joints])
             self.control_start = None
 
-            # Ora che self.init_pos è inizializzato, si può creare la traiettoria
-            self.traj = TrapezoidalTrajectory(
-                q0_vec=self.init_pos,
-                qf_vec=self.pos_des,
-                a_max_vec=[0.02, 0.02, 0.02],
-                T=self.traj_duration,
-                dt=0.025
-            )
+            # One trapezoidal segment per waypoint, chained from the current position
+            self.segments = []
+            q_start, t0 = self.init_pos, 0.0
+            for q_goal, T, pause in self.waypoints:
+                a_max = np.maximum(1.2 * 4 * np.abs(q_goal - q_start) / T**2, 1e-3)
+                traj = TrapezoidalTrajectory(q0_vec=q_start, qf_vec=q_goal, a_max_vec=a_max, T=T, dt=0.025)
+                self.segments.append((t0, T, traj))
+                t0 += T + pause
+                q_start = q_goal
+            self.traj_duration = t0
 
             self.encoder_initialized = True  # Dopo tutto il setup
             self.start_time = time.time()
@@ -96,8 +113,12 @@ class PDController(Node):
 
             t = now - self.control_start
         
-            # Valuta la traiettoria trapezoidale
-            traj_pos, traj_vel, _ = self.traj.evaluate(t)
+            # Evaluate the active segment (holds the last pose during pauses and at the end)
+            traj_pos, traj_vel = None, np.zeros(self.num_joints)
+            for t0, T, traj in self.segments:
+                if t >= t0:
+                    q, v, _ = traj.evaluate(t - t0)
+                    traj_pos, traj_vel = q, (v if t - t0 <= T else np.zeros(self.num_joints))
             self.get_logger().info(f"[{t:.2f}s] Desired pos: {np.round(traj_pos, 3)}, Desired vel: {np.round(traj_vel, 3)}")
 
             # Errori posizione e velocità
