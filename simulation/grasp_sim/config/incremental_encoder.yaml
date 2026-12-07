@@ -1,0 +1,4 @@
+# Configuration file for differential encoders
+sampling_rate: 150  # Hz
+resolution: 1024  
+uncertainty: 0.0005   # ± percentage of measurement
