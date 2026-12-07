@@ -17,7 +17,7 @@
 
   <!-- Joint root -->
   <joint name="world_to_mantis" type="fixed">
-    <origin xyz="3.5 1.5 1.128" rpy="0 0 0"/>
+    <origin xyz="3.04 1.63 1.128" rpy="0 0 0"/>  <!-- within reach of the extended arm -->
     <parent link="world"/>
     <child link="mantis_support_link"/>
   </joint>
@@ -51,14 +51,36 @@
       <geometry><mesh filename="model://3R_description/meshes/visual/mantis.dae"/></geometry>
       <material name="red"><color rgba="1 0 0 1"/></material>
     </visual>
+    <!-- top plate of MANTIS (matches the visual mesh, 0.7 m wide) -->
     <collision>
-        <origin rpy="0 0 0" xyz="0 0 0.15"/>
+        <origin rpy="0 0 0" xyz="0 0 0.002"/>
         <geometry>
-            <cylinder radius="0.2" length="0.3"/>  
+            <cylinder radius="0.35" length="0.004"/>
         </geometry>
     </collision>
     <xacro:inertial_cylinder mass="1.0" length="0.975" radius="0.35">
       <origin rpy="0 0 0" xyz="0 0 0"/>
     </xacro:inertial_cylinder>
+  </link>
+
+  <!-- Target: 15 cm cube bolted on the MANTIS plate, as in the ORL campaign -->
+  <joint name="target_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.079"/>
+    <parent link="mantis_link"/>
+    <child link="target_cube_link"/>
+  </joint>
+
+  <link name="target_cube_link">
+    <visual>
+      <geometry><box size="0.15 0.15 0.15"/></geometry>
+      <material name="yellow"><color rgba="1 0.85 0 1"/></material>
+    </visual>
+    <collision>
+      <geometry><box size="0.15 0.15 0.15"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.3"/>
+      <inertia ixx="1.1e-3" iyy="1.1e-3" izz="1.1e-3" ixy="0.0" ixz="0.0" iyz="0.0"/>
+    </inertial>
   </link>
 </robot>
