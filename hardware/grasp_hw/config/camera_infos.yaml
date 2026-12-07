@@ -1,0 +1,10 @@
+# Parameters for camera nodes
+camera_left:
+  ros__parameters:
+    camera_info_url: package://grasp_hw/config/calib/left.yaml
+    camera_name: "usb_cam_left"
+
+camera_right:
+  ros__parameters:
+    camera_info_url: package://grasp_hw/config/calib/right.yaml
+    camera_name: "usb_cam_right"

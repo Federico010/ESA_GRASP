@@ -1,0 +1,13 @@
+camera_node_left:
+  ros__parameters:
+    camera_device: /dev/video0
+    topic_name: /left/image_raw
+    camera_info_file: package://grasp_hw/config/calib/left.yaml
+    frame_id: left_optical_frame
+
+camera_node_right:
+  ros__parameters:
+    camera_device: /dev/video2
+    topic_name: /right/image_raw
+    camera_info_file: package://grasp_hw/config/calib/right.yaml
+    frame_id: right_optical_frame
