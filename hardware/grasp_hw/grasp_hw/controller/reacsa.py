@@ -3,8 +3,8 @@ import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Joy
 from geometry_msgs.msg import PoseStamped
-from controller.platform_control import ReacsaMantisInterface
-from utils.data_logger import DataLogger
+from grasp_hw.controller.platform_control import ReacsaMantisInterface
+from grasp_hw.utils.data_logger import DataLogger
 import time
 
 

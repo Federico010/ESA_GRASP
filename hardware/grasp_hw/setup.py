@@ -7,7 +7,7 @@ package_name = 'grasp_hw'
 setup(
     name=package_name,
     version='0.0.0',
-    packages=find_packages(include=['controller', 'controller.*', 'sensors', 'sensors.*','vision', 'vision.*', 'utils', 'utils.*']),  # Ensure 'sensors' is included
+    packages=find_packages(include=['grasp_hw', 'grasp_hw.*']),  # Ensure 'sensors' is included
     package_dir={'': '.'},
 
     data_files=[
@@ -32,18 +32,18 @@ setup(
     
     entry_points={
         'console_scripts': [
-            'pid_controller = controller.pid_controller_real:main',
-            'absolute_encoder = sensors.absolute_encoder:main',
-            'stereo_detector = vision.stereo_detector_node:main',
-            'camera_node = vision.camera_node:main',
-            'calibration_node = utils.calibration:main',
-            'test_case1_node = controller.test_case1_node:main',
-            'test_case2_node = controller.test_case2_node:main',
-            'test_case3_node = controller.test_case3_node:main',
-            'test_case4_node = controller.test_case4_node:main',
-            'open_tentacles = controller.open_tentacles:main',
-            'floating_node = controller.floating:main',
-            'platform_control_logging_node = controller.platform_control_logging:main',
+            'pid_controller = grasp_hw.controller.pid_controller_real:main',
+            'absolute_encoder = grasp_hw.sensors.absolute_encoder:main',
+            'stereo_detector = grasp_hw.vision.stereo_detector_node:main',
+            'camera_node = grasp_hw.vision.camera_node:main',
+            'calibration_node = grasp_hw.utils.calibration:main',
+            'test_case1_node = grasp_hw.controller.test_case1_node:main',
+            'test_case2_node = grasp_hw.controller.test_case2_node:main',
+            'test_case3_node = grasp_hw.controller.test_case3_node:main',
+            'test_case4_node = grasp_hw.controller.test_case4_node:main',
+            'open_tentacles = grasp_hw.controller.open_tentacles:main',
+            'floating_node = grasp_hw.controller.floating:main',
+            'platform_control_logging_node = grasp_hw.controller.platform_control_logging:main',
         ],
     },
 )

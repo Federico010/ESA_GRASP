@@ -5,14 +5,14 @@ from geometry_msgs.msg import PointStamped  # type: ignore
 from std_msgs.msg import Bool  # type: ignore
 import numpy as np
 import time
-from controller.platform_control import ReacsaMantisInterface
-from utils.trajectory_utils import TrapezoidalTrajectoryWithViaPoints, DriftCompensatedTrajectory
-from utils.vision_utils import TargetFilter
-from utils.kin_utils import fkin, ikin, transl, normalize_joints
-from utils.data_logger import DataLogger
-from utils.tentacles import TentacleController
-from utils.kin_utils import joint_limits
-from utils.battery import BatteryMonitor
+from grasp_hw.controller.platform_control import ReacsaMantisInterface
+from grasp_hw.utils.trajectory_utils import TrapezoidalTrajectoryWithViaPoints, DriftCompensatedTrajectory
+from grasp_hw.utils.vision_utils import TargetFilter
+from grasp_hw.utils.kin_utils import fkin, ikin, transl, normalize_joints
+from grasp_hw.utils.data_logger import DataLogger
+from grasp_hw.utils.tentacles import TentacleController
+from grasp_hw.utils.kin_utils import joint_limits
+from grasp_hw.utils.battery import BatteryMonitor
 
 
 class TC4Controller(Node):

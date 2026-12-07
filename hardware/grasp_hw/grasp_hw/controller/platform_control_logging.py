@@ -2,13 +2,13 @@ import rclpy  # type: ignore
 from rclpy.node import Node  # type: ignore
 from geometry_msgs.msg import PoseStamped  # type: ignore
 from sensor_msgs.msg import Joy  # type: ignore
-from utils.data_logger import DataLogger
+from grasp_hw.utils.data_logger import DataLogger
 import numpy as np
 import time
 import threading
 import datetime
-from controller.ros_api import activate
-from utils.kin_utils import normalize_angle
+from grasp_hw.controller.ros_api import activate
+from grasp_hw.utils.kin_utils import normalize_angle
 
 
 class PlatformControlLogger(Node):

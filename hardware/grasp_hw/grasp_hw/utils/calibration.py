@@ -6,7 +6,7 @@ from pathlib import Path
 import time
 import yaml
 import os
-from utils.kin_utils import normalize_joints
+from grasp_hw.utils.kin_utils import normalize_joints
 
 
 class Calibration():

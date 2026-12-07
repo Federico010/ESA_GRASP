@@ -7,7 +7,7 @@ package_name = 'grasp_sim'
 setup(
     name=package_name,
     version='0.0.0',
-    packages=find_packages(include=['controller', 'controller.*', 'sensors', 'sensors.*']),
+    packages=find_packages(include=['grasp_sim', 'grasp_sim.*']),
     package_dir={'': '.'},
 
     data_files=[
@@ -32,9 +32,9 @@ setup(
 
     entry_points={
         'console_scripts': [
-            'pd_controller = controller.pd_controller_node:main',
-            'absolute_encoder = sensors.absolute_encoder:main',
-            'incremental_encoder = sensors.incremental_encoder:main',
+            'pd_controller = grasp_sim.controller.pd_controller_node:main',
+            'absolute_encoder = grasp_sim.sensors.absolute_encoder:main',
+            'incremental_encoder = grasp_sim.sensors.incremental_encoder:main',
         ],
     },
 )

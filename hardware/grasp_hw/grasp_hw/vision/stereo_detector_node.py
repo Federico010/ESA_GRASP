@@ -8,8 +8,8 @@ from std_msgs.msg import Bool  # type: ignore
 import cv2
 from pathlib import Path
 import shutil
-from vision.detector import get_detector
-from utils.vision_utils import match_bboxes_y_axis, triangulate, TargetFilter
+from grasp_hw.vision.detector import get_detector
+from grasp_hw.utils.vision_utils import match_bboxes_y_axis, triangulate, TargetFilter
 
 
 class StereoDetectorNode(Node):

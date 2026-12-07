@@ -6,9 +6,9 @@ import numpy as np  # type: ignore
 from collections import deque  # type: ignore
 import time  # type: ignore
 import os, yaml  # File handling
-from utils.trajectory_utils import TrapezoidalTrajectory
-from utils.vision_utils import TargetFilter  # Vision utilities
-from utils.kin_utils import fkin, ikin, transl, normalize_joints  # Kinematics utilities
+from grasp_hw.utils.trajectory_utils import TrapezoidalTrajectory
+from grasp_hw.utils.vision_utils import TargetFilter  # Vision utilities
+from grasp_hw.utils.kin_utils import fkin, ikin, transl, normalize_joints  # Kinematics utilities
 
 
 # Define the PDController class, inheriting from Node

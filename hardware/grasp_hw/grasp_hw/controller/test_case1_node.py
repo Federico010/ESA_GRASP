@@ -2,12 +2,12 @@ import threading
 import rclpy  # type: ignore
 from rclpy.node import Node  # type: ignore
 from sensor_msgs.msg import JointState  # type: ignore
-from controller.platform_control import ReacsaMantisInterface
+from grasp_hw.controller.platform_control import ReacsaMantisInterface
 import numpy as np
 import time
-from utils.data_logger import DataLogger
-from utils.tentacles import TentacleController
-from utils.battery import BatteryMonitor
+from grasp_hw.utils.data_logger import DataLogger
+from grasp_hw.utils.tentacles import TentacleController
+from grasp_hw.utils.battery import BatteryMonitor
 
 
 class TC1Controller(Node):
