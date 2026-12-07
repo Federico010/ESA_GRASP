@@ -1,0 +1,9 @@
+# Python libraries used by grasp_sim and grasp_hw (ROS 2 Humble, Python 3.10).
+# Install with:  pip install -r requirements.txt
+# ROS 2 packages and system libraries are in apt-packages.txt (see install_dependencies.sh).
+numpy>=1.21,<2        # ROS 2 Humble's cv_bridge is built against NumPy 1.x
+scipy>=1.8            # rotations in the platform interface and trajectories
+opencv-python>=4.5    # colour/shape detection, stereo matching, calibration
+PyYAML>=5.4           # calibration and offset files
+requests>=2.25        # facility HTTP service (air bearings, overhead camera)
+pytest>=6             # ament linters and tests
