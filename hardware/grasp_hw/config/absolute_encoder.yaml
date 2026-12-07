@@ -1,0 +1,4 @@
+# Configuration file for absolute encoders
+sampling_rate: 80   # Hz
+resolution: 4096    
+uncertainty: 0.0002  # ± percentage of measurement

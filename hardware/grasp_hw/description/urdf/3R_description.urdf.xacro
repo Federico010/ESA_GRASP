@@ -1,0 +1,357 @@
+<?xml version="1.0"?>
+<robot name="GRASP-Manipulator" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Macros -->
+    <xacro:macro name="inertial_sphere" params="mass radius *origin">
+        <inertial>
+            <xacro:insert_block name="origin"/>
+            <mass value="${mass}" />
+            <inertia ixx="${(2/5) * mass * (radius*radius)}" ixy="0.0" ixz="0.0"
+                    iyy="${(2/5) * mass * (radius*radius)}" iyz="0.0"
+                    izz="${(2/5) * mass * (radius*radius)}" />
+        </inertial>
+    </xacro:macro>  
+
+    <xacro:macro name="inertial_box" params="mass x y z *origin">
+        <inertial>
+            <xacro:insert_block name="origin"/>
+            <mass value="${mass}" />
+            <inertia ixx="${(1/12) * mass * (y*y+z*z)}" ixy="0.0" ixz="0.0"
+                    iyy="${(1/12) * mass * (x*x+z*z)}" iyz="0.0"
+                    izz="${(1/12) * mass * (x*x+y*y)}" />
+        </inertial>
+    </xacro:macro>
+
+    <xacro:macro name="inertial_cylinder" params="mass length radius *origin">
+        <inertial>
+            <xacro:insert_block name="origin"/>
+            <mass value="${mass}" />
+            <inertia ixx="${(1/12) * mass * (3*radius*radius + length*length)}" ixy="0.0" ixz="0.0"
+                    iyy="${(1/12) * mass * (3*radius*radius + length*length)}" iyz="0.0"
+                    izz="${(1/2) * mass * (radius*radius)}" />
+        </inertial>
+    </xacro:macro>
+
+    <!-- Robot Description -->
+    <!-- World Link 
+    <link name="world" />
+
+    <joint name="base_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="1.5 1.5 1.058"/>
+        <parent link="world"/>
+        <child link="reacsa_support_link"/>        
+    </joint>
+    -->
+    <!-- REACSA Support Link -->
+    <link name="reacsa_support_link">
+        <visual>
+            <origin rpy="0 0 0" xyz="1.5 1.5 1.058"/>
+            <geometry>
+                <cylinder radius="0.35" length="1.116"/>
+            </geometry>
+            <material name="light_blue">
+                <color rgba="0.6 0.8 1 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin rpy="0 0 0" xyz="1.5 1.5 1.058"/>
+            <geometry>
+                <cylinder radius="0.35" length="1.116"/>
+            </geometry>
+        </collision>
+        <xacro:inertial_cylinder mass="1.0" length="1.116" radius="0.35">
+            <origin rpy="0 0 0" xyz="0 0 0"/>  <!-- da cambiare poi nel reale, si sbliancia -->
+        </xacro:inertial_cylinder>
+    </link>
+
+    <!-- REACSA Support Joint -->
+    <joint name="reacsa_support_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="1.8 1.5 1.628"/>
+        <parent link="reacsa_support_link"/>
+        <child link="reacsa_link"/>
+    </joint>
+
+    <!-- REACSA Link -->
+    <link name="reacsa_link">
+        <visual>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="model://3R_description/meshes/visual/reacsa.dae"/>
+            </geometry>
+            <material name="blue">
+                <color rgba="0.0 0.0 1.0 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="model://3R_description/meshes/collision/reacsa.stl"/>
+            </geometry>
+        </collision>
+        <xacro:inertial_cylinder mass="202.921" length="1.116" radius="0.35">
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+        </xacro:inertial_cylinder>
+    </link>
+
+    <!-- Joint 1 -->
+    <joint name="joint1" type="revolute">
+        <origin rpy="0 0 -1.57" xyz="0 0 0"/>
+        <parent link="reacsa_link"/>
+        <child link="link1"/>
+        <axis xyz="0 0 1"/>
+        <dynamics damping="0.035" friction="0.0"/>
+        <limit lower="0" upper="3.14" effort="100" velocity="10"/>
+    </joint>
+
+    <!-- Link 1 -->
+    <link name="link1">
+        <visual>
+            <origin rpy="-1.570796327 0 0" xyz="0 -0.016 0.155"/>
+            <geometry>
+            <mesh filename="model://3R_description/meshes/visual/Giunto_1-2.dae"/>
+            </geometry>
+            <material name="gray">
+                <color rgba="0.8 0.8 0.8 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin rpy="-1.570796327 0 0" xyz="0 -0.016 0.155"/>
+            <geometry>
+            <mesh filename="model://3R_description/meshes/collision/Giunto_1-2.stl"/>
+            </geometry>
+        </collision>
+        <xacro:inertial_box mass="4.5" x="0.4" y="0.1" z="0.1">
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+        </xacro:inertial_box>
+    </link>
+
+    <!-- Joint 2 -->
+    <joint name="joint2" type="revolute">
+        <origin rpy="0 0 2.094" xyz="0.40 0 0"/>
+        <parent link="link1"/>
+        <child link="link2"/>
+        <axis xyz="0 0 1"/>
+        <dynamics damping="0.035" friction="0.0"/>
+        <limit lower="-4.188" upper="0" effort="100" velocity="10"/>
+    </joint>
+
+    <!-- Link 2 -->
+    <link name="link2">
+        <visual>
+            <origin rpy="-1.570796327 0 0" xyz="0 0.017 0.1"/>
+            <geometry>
+            <mesh filename="model://3R_description/meshes/visual/Giunto_2-3.dae"/>
+            </geometry>
+            <material name="gray">
+                <color rgba="0.8 0.8 0.8 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin rpy="-1.570796327 0 0" xyz="0 0.017 0.1"/>
+            <geometry>
+            <mesh filename="model://3R_description/meshes/collision/Giunto_2-3.stl"/>
+            </geometry>
+        </collision>
+        <xacro:inertial_box mass="4.5" x="0.4" y="0.1" z="0.1">
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+        </xacro:inertial_box>
+    </link>
+
+    <!-- Joint 3 -->
+    <joint name="joint3" type="revolute">
+        <origin rpy="0 0 -0.5236" xyz="0.40 0 0"/>
+        <parent link="link2"/>
+        <child link="link3"/>
+        <axis xyz="0 0 1"/>
+        <dynamics damping="0.035" friction="0.0"/>
+        <limit lower="-0.5236" upper="1.5708" effort="100" velocity="10"/>
+    </joint>
+
+    <!-- Link 3 -->
+    <link name="link3">
+        <visual>
+            <origin rpy="-1.570796327 0 0" xyz="0 0 0.103"/>
+            <geometry>
+            <mesh filename="model://3R_description/meshes/visual/Giunto_3-4.dae"/>
+            </geometry>
+            <material name="gray">
+                <color rgba="0.8 0.8 0.8 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin rpy="-1.570796327 0 0" xyz="0 0 0.103"/>
+            <geometry>
+            <mesh filename="model://3R_description/meshes/collision/Giunto_3-4.stl"/>
+            </geometry>
+        </collision>
+        <xacro:inertial_box mass="3.0" x="0.4" y="0.1" z="0.1">
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+        </xacro:inertial_box>
+    </link>
+
+    <!-- Camera Joint -->
+    <joint name="camera_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="0.12 0 0.106"/>
+        <parent link="link3"/>
+        <child link="camera_link"/>
+    </joint>
+
+    <!-- Camera Link -->
+    <link name="camera_link">
+        <visual>
+            <origin rpy="0 0 0" xyz="0 0 0.02"/>
+            <geometry>
+                <box size="0.03 0.08 0.04"/>
+            </geometry>
+            <material name="green">
+                <color rgba="0.0 1.0 0.0 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin rpy="0 0 0" xyz="0 0 0.02"/>
+            <geometry>
+                <box size="0.1 0.1 0.1"/>
+            </geometry>
+        </collision>
+        <xacro:inertial_box mass="0.2" x="0.4" y="0.4" z="0.4">
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+        </xacro:inertial_box>
+    </link>
+
+    <!-- Gripper Joint -->
+    <joint name="gripper_joint" type="fixed">
+        <origin rpy="0 0 1.570796327" xyz="0.30 0 0"/>
+        <parent link="link3"/>
+        <child link="gripper_link"/>
+    </joint>
+    <!-- Gripper Link -->
+    <link name="gripper_link">
+        <visual>
+            <origin rpy="0 0 0" xyz="0 0 0.09"/>
+            <geometry>
+            <mesh filename="model://3R_description/meshes/visual/end_effector.dae"/>
+            </geometry>
+            <material name="yellow">
+                <color rgba="0.0 1.0 0.0 1.0" />
+            </material>
+        </visual>
+        <collision>
+            <origin rpy="0 0 0" xyz="0 0 0.09"/>
+            <geometry>
+                <mesh filename="model://3R_description/meshes/collision/end_effector.stl"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="2"/>
+            <origin xyz="0 0 0.09" rpy="0 0 0"/>
+            <inertia ixx="0.00025" ixy="0.0" ixz="0.0"
+                    iyy="0.00025" iyz="0.0"
+                    izz="0.00002"/>
+        </inertial>
+    </link>
+
+    
+    <!-- Camera Plugin -->
+    <gazebo reference="camera_link">
+         <sensor type="camera" name="camera_left">
+               <update_rate>30.0</update_rate>
+               <visualize>true</visualize>
+               <always_on>true</always_on>
+               <pose>0 -0.035 0.07 0 0 0</pose>
+                  <camera_info_topic>camera_left/camera_info</camera_info_topic>
+                  <horizontal_fov>2.093333</horizontal_fov>
+                  <image>
+                     <width>800</width>
+                     <height>600</height>
+                     <format>R8G8B8</format>
+                  </image>
+                  <clip>
+                     <near>0.02</near>
+                     <far>300</far>
+                  </clip>
+                  <noise>
+                     <type>gaussian</type>
+                     <mean>0.0</mean>
+                     <stddev>0.007</stddev>
+                  </noise>
+               <topic>camera_left/image_raw</topic>
+               <!--gz_frame_id>camera_left</gz_frame_id-->
+               <plugin name="gazebo_ros_camera" filename="libgazebo_ros_camera.so">
+                    <camera_name>camera_left</camera_name>
+                    <frame_name>camera_link</frame_name>
+                    <update_rate>30</update_rate>
+                    <image_topic_name>camera_left/image_raw</image_topic_name>
+                    <info_topic_name>camera_left/camera_info</info_topic_name>
+               </plugin>
+         </sensor>
+
+         <sensor type="camera" name="camera_right">
+               <update_rate>30.0</update_rate>
+               <visualize>true</visualize>
+               <always_on>true</always_on>
+               <pose>0 0.035 0.07 0 0 0</pose>
+                  <camera_info_topic>camera_right/camera_info</camera_info_topic>
+                  <horizontal_fov>2.093333</horizontal_fov>
+                  <image>
+                     <width>800</width>
+                     <height>600</height>
+                     <format>R8G8B8</format>
+                  </image>
+                  <clip>
+                     <near>0.02</near>
+                     <far>300</far>
+                  </clip>
+                  <noise>
+                     <type>gaussian</type>
+                     <mean>0.0</mean>
+                     <stddev>0.007</stddev>
+                  </noise>
+               <topic>camera_right/image_raw</topic>
+               <!--gz_frame_id>camera_right</gz_frame_id-->
+               <plugin name="gazebo_ros_camera" filename="libgazebo_ros_camera.so">
+                    <camera_name>camera_right</camera_name>
+                    <frame_name>camera_link</frame_name>
+                    <update_rate>30</update_rate>
+                    <image_topic_name>camera_right/image_raw</image_topic_name>
+                    <info_topic_name>camera_right/camera_info</info_topic_name>
+                </plugin>
+         </sensor>
+    </gazebo>
+
+    <!-- ROS2 Control Setup -->
+    <ros2_control name="GripperIgnition" type="system">
+        <hardware>
+            <plugin>ign_ros2_control/IgnitionSystem</plugin>
+        </hardware>
+        <joint name="joint1">
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+            <state_interface name="effort"/>
+        </joint>
+        <joint name="joint2">
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+            <state_interface name="effort"/>
+        </joint>
+        <joint name="joint3">
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+            <state_interface name="effort"/>
+        </joint>
+    </ros2_control>
+
+    <gazebo>
+        <plugin
+            filename="libignition-gazebo-sensors-system.so"
+            name="ignition::gazebo::systems::Sensors">
+            <render_engine>ogre2</render_engine>
+        </plugin>
+        <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+        <parameters>$(find grasp_hw)/config/controller_test.yaml</parameters>
+        </plugin>
+    </gazebo>
+
+</robot>
