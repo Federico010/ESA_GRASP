@@ -5,17 +5,21 @@ from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64MultiArray  
 import numpy as np 
 import time 
-from controller.trajectory_utils import TrapezoidalTrajectory
+from grasp_sim.controller.trajectory_utils import TrapezoidalTrajectory
 
 
 class PDController(Node):
     def __init__(self):
         super().__init__('pd_controller')
 
-        # Define proportional (Kp), derivative (Kd), and integral (Ki) gains for the controller
-        self.Kp = np.array([4.0, 4.0, 2.5])
-        self.Kd = 2 * np.sqrt(self.Kp)  # Critical damping based on Kp
-        self.Ki = 0.05 * self.Kp  # Small integral gain to reduce steady-state error
+        # The joints are velocity-controlled (ros2_control velocity interface), so the
+        # command is: trajectory velocity (feedforward) + Kp * position error + Ki * integral.
+        # The plant is already an integrator, so the P term alone gives a first-order,
+        # non-oscillating error decay with time constant 1/Kp. Feeding the measured
+        # velocity back (a D term on velocity) would loop the previous command into the
+        # next one with gain Kd > 1 and make the command chatter every cycle.
+        self.Kp = np.array([2.0, 2.0, 2.0])  # 1/s -> 0.5 s error time constant
+        self.Ki = np.array([0.2, 0.2, 0.2])  # removes the small steady-state error
 
         # Define a minimum error threshold for position control
         self.min_error_threshold = 0.001
@@ -43,7 +47,7 @@ class PDController(Node):
         self.spline = None  # Cubic spline for position trajectory
         self.controller_active = True  # Control loop flag
         self.last_cmd = np.zeros(self.num_joints)  # Last command for slew rate limiting
-        self.max_cmd_rate = 0.1  # Max rate of change of command per cycle
+        self.max_cmd_rate = 0.02  # Max change of the command per 25 ms cycle (0.8 rad/s^2)
 
         self.sub_abs = self.create_subscription(
             JointState, '/absolute_encoder_readings', self.absolute_encoder_callback, 10)
@@ -105,8 +109,8 @@ class PDController(Node):
             self.integral_error += err_pos * 0.025
             self.integral_error = np.clip(self.integral_error, -self.integral_limit, self.integral_limit)
 
-            # Comando = PD + I + feedforward
-            cmd = traj_vel + self.Kp * err_pos + self.Kd * err_vel + self.Ki * self.integral_error
+            # Command = feedforward + P + I (see the gain comment in __init__)
+            cmd = traj_vel + self.Kp * err_pos + self.Ki * self.integral_error
             cmd = np.clip(cmd, -1.2, 1.2)
 
             # Slew rate limiter

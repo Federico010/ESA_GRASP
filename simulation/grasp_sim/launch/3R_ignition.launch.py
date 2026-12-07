@@ -4,7 +4,7 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, ExecuteProcess, SetEnvironmentVariable, IncludeLaunchDescription, RegisterEventHandler, TimerAction
-from launch.substitutions import PathJoinSubstitution, Command
+from launch.substitutions import PathJoinSubstitution, Command, LaunchConfiguration, PythonExpression
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.event_handlers import OnProcessExit
 from launch_ros.substitutions import FindPackageShare
@@ -28,9 +28,6 @@ def generate_launch_description():
     # Load MANTIS Xacro
     mantis_urdf_path = os.path.join(share_dir, 'description', 'urdf', 'mantis_description.urdf.xacro')
     mantis_doc = xacro.parse(open(mantis_urdf_path))
-    cube_urdf_path = os.path.join(share_dir, 'description', 'urdf', 'object_description.urdf.xacro')
-    cube_doc = xacro.parse(open(cube_urdf_path))
-    xacro.process_doc(cube_doc)
     xacro.process_doc(mantis_doc)
 
     # Spawn entity in posizione fissa
@@ -55,16 +52,6 @@ def generate_launch_description():
         '-allow_renaming', 'false',
         ]
     )
-
-    cube_spawn_entity = Node(
-    package='ros_gz_sim',
-    executable='create',
-    output='screen',
-    arguments=[
-        '-string', cube_doc.toxml(),
-        '-name', 'target_cube',
-    ]
-)
 
     # ---------------------- Launch State Publisher ----------------------
     robot_description = {"robot_description": Command(['xacro ', urdf_file])}
@@ -98,7 +85,6 @@ def generate_launch_description():
         executable='pd_controller',
         name='pd_controller',
         output='screen',
-        parameters=[{'Kp': 5.0, 'Kd': 0.1}]
     )
 
     # -------------------------- Camera Pop-Up --------------------------
@@ -150,17 +136,22 @@ def generate_launch_description():
     )
 
     # ------------------------------ Output ------------------------------
+    # headless:=true runs only the physics server (no GUI), e.g. on CI or over SSH
+    headless_arg = DeclareLaunchArgument('headless', default_value='false')
+    ign_args = PythonExpression(["'-r -v 4 ' + ('-s ' if '", LaunchConfiguration('headless'),
+                                 "' == 'true' else '') + '3R_simulation.sdf'"])
+
     return LaunchDescription([
+        headless_arg,
         SetEnvironmentVariable(name='GZ_SIM_RESOURCE_PATH', value=model_path),
 
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 [os.path.join(get_package_share_directory('ros_gz_sim'),
                               'launch', 'gz_sim.launch.py')]),
-            launch_arguments=[('ign_args', [' -r -v 4 3R_simulation.sdf'])]),
+            launch_arguments=[('ign_args', ign_args)]),
         ignition_spawn_entity,
         mantis_spawn_entity,
-        cube_spawn_entity,
         ros_gz_bridge,
         node_robot_state_publisher,
         absolute_encoder_node,
